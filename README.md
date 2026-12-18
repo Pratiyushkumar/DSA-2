@@ -17,7 +17,9 @@ DSA-2/
     ├── 1. Selection_sort.py
     ├── 1. Selection_sort.ts
     ├── 2. Bubble_sort.py
-    └── 2. Bubble_sort.ts
+    ├── 2. Bubble_sort.ts
+    ├── 3. Insertion_sort.py
+    └── 3. Insertion_sort.ts
 ```
 
 Files are grouped by topic and numbered in the order they were solved.
@@ -30,6 +32,7 @@ Files are grouped by topic and numbered in the order they were solved.
 |---|-----------|--------|------------|------|-------|
 | 1 | Selection Sort | [py](<Sorting/1. Selection_sort.py>) | [ts](<Sorting/1. Selection_sort.ts>) | O(n²) | O(1) |
 | 2 | Bubble Sort | [py](<Sorting/2. Bubble_sort.py>) | [ts](<Sorting/2. Bubble_sort.ts>) | O(n²) | O(1) |
+| 3 | Insertion Sort | [py](<Sorting/3. Insertion_sort.py>) | [ts](<Sorting/3. Insertion_sort.ts>) | O(n²) | O(1) |
 
 <details>
 <summary><b>1. Selection Sort</b></summary>
@@ -138,6 +141,72 @@ Both print the sorted array (Node adds spaces inside the brackets):
 
 ```
 [3, 9, 20, 24, 46, 52]
+```
+
+</details>
+
+<details>
+<summary><b>3. Insertion Sort</b></summary>
+
+Take the next element from the unsorted part and move it left until it sits in the right place among the elements before it. The left part of the array is always sorted, and it grows by one element on every pass.
+
+**How it works**
+
+- **Outer loop** `i` marks the end of the sorted part. The element at `j = i + 1` is the next one to insert.
+- **Inner loop** compares `nums[j]` with its left neighbour `nums[j - 1]`.
+- **Swap** the pair if `nums[j] < nums[j - 1]`, then move `j` one step left.
+- **Stop** when the left neighbour is not greater, or when `j` reaches `0`.
+
+**Example** with `[14, 9, 15, 12, 6, 8, 13]`:
+
+| Pass | Element inserted | Swaps | Array after pass |
+|------|------------------|-------|------------------|
+| 1 | 9 | 1 | `[9, 14, 15, 12, 6, 8, 13]` |
+| 2 | 15 | 0 | `[9, 14, 15, 12, 6, 8, 13]`, already in place |
+| 3 | 12 | 2 | `[9, 12, 14, 15, 6, 8, 13]` |
+| 4 | 6 | 4 | `[6, 9, 12, 14, 15, 8, 13]` |
+| 5 | 8 | 4 | `[6, 8, 9, 12, 14, 15, 13]` |
+| 6 | 13 | 2 | `[6, 8, 9, 12, 13, 14, 15]` |
+
+**Complexity**
+
+- **Time:** O(n²) in the average and worst case. O(n) in the best case, when the array is already sorted and the inner loop never swaps.
+- **Space:** O(1), it sorts in place.
+- **Stable:** Yes. An element only moves past a neighbour that is strictly greater, so equal elements keep their order.
+
+**Code:** [Python](<Sorting/3. Insertion_sort.py>) · [TypeScript](<Sorting/3. Insertion_sort.ts>)
+
+**Running the code**
+
+The file names contain a space, so keep the quotes.
+
+Python (3.x):
+
+```powershell
+py "Sorting/3. Insertion_sort.py"
+```
+
+TypeScript (Node.js 23.6+ runs `.ts` files directly):
+
+```powershell
+node "Sorting/3. Insertion_sort.ts"
+```
+
+On older Node versions, use `npx tsx "Sorting/3. Insertion_sort.ts"` instead.
+
+Python prints the sorted array on one line:
+
+```
+[6, 8, 9, 12, 13, 14, 15]
+```
+
+Node prints the same array over several lines, because it has more than 6 elements:
+
+```
+[
+   6,  8,  9, 12,
+  13, 14, 15
+]
 ```
 
 </details>
